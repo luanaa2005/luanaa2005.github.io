@@ -1,731 +1,439 @@
 <!doctype html>
+<!--
+  Sentido aranha funcionando: você abriu o código-fonte.
+  HTML, CSS e JavaScript puros. A física está em js/nucleo e os testes em testes/.
+-->
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luana Carvalho — Engenharia de Software</title>
-<meta name="description" content="Luana Carvalho — Engenharia de Software na UnB. Robótica aérea autônoma (EDRA), pesquisa em sistemas espaciais (LaSE) e engenharia de dados (GovHub-br).">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0e14'/%3E%3Cpath d='M16 5 L25 24 L16 20 L7 24 Z' fill='%23ff4f00'/%3E%3C/svg%3E">
-<style>
-  @font-face {
-    font-family: 'Chakra Petch';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(./assets/fonts/chakra-400.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'Chakra Petch';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url(./assets/fonts/chakra-600.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'Chakra Petch';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url(./assets/fonts/chakra-700.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'IBM Plex Sans';
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-    src: url(./assets/fonts/plexsans-var.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url(./assets/fonts/plexmono-400.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'IBM Plex Mono';
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url(./assets/fonts/plexmono-500.woff2) format('woff2');
-  }
-
-  :root {
-    --bg: #0a0e14;
-    --bg-elevated: #12161f;
-    --bg-elevated-2: #181f2b;
-    --text: #e8e6e1;
-    --text-muted: #8b93a3;
-    --text-faint: #565f70;
-    --border: #232b3a;
-    --border-strong: #33405a;
-    --accent: #ff4f00;
-    --accent-bright: #ff7a3d;
-    --accent-dim: #c93e00;
-    --accent-on: #0a0e14;
-    --focus: #ff8a4d;
-    --font-display: 'Chakra Petch', 'Arial Narrow', sans-serif;
-    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-    color-scheme: dark;
-  }
-
-  :root[data-theme="light"] {
-    --bg: #f5f2ea;
-    --bg-elevated: #fffefb;
-    --bg-elevated-2: #ece7d9;
-    --text: #171510;
-    --text-muted: #5c584c;
-    --text-faint: #948d7a;
-    --border: #ddd6c3;
-    --border-strong: #c7bc9e;
-    --accent: #d84600;
-    --accent-bright: #ff4f00;
-    --accent-dim: #a83600;
-    --accent-on: #fffefb;
-    --focus: #a83600;
-    color-scheme: light;
-  }
-
-  @media (prefers-color-scheme: light) {
-    :root:not([data-theme="dark"]) {
-      --bg: #f5f2ea;
-      --bg-elevated: #fffefb;
-      --bg-elevated-2: #ece7d9;
-      --text: #171510;
-      --text-muted: #5c584c;
-      --text-faint: #948d7a;
-      --border: #ddd6c3;
-      --border-strong: #c7bc9e;
-      --accent: #d84600;
-      --accent-bright: #ff4f00;
-      --accent-dim: #a83600;
-      --accent-on: #fffefb;
-      --focus: #a83600;
-      color-scheme: light;
-    }
-  }
-
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: var(--accent-bright); }
-  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
-
-  .wrap {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* ---------- background texture ---------- */
-  .grid-bg {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 64px 64px;
-    opacity: 0.35;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 90%);
-  }
-
-  /* ---------- header ---------- */
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
-  }
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.9rem 0;
-  }
-  .logo {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 0.95rem;
-    letter-spacing: 0.02em;
-    color: var(--text);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .logo b { color: var(--accent-bright); font-weight: 500; }
-  nav.primary {
-    display: flex;
-    align-items: center;
-    gap: 1.75rem;
-  }
-  nav.primary a {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-  nav.primary a:hover { color: var(--accent-bright); }
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    border: 1px solid var(--border-strong);
-    padding: 0.3rem 0.6rem;
-  }
-  .status-dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(255,79,0,0.5);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255,79,0,0.45); }
-    50% { box-shadow: 0 0 0 5px rgba(255,79,0,0); }
-  }
-
-  /* ---------- hero ---------- */
-  .hero {
-    padding: 4.5rem 0 3rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    color: var(--accent-bright);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin: 0 0 1.1rem;
-  }
-  .eyebrow::before { content: '>'; color: var(--text-faint); }
-  h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.6rem, 5vw + 1rem, 4.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
-    margin: 0 0 1.1rem;
-    text-wrap: balance;
-    max-width: 14ch;
-  }
-  .hero-lede {
-    font-size: 1.15rem;
-    line-height: 1.65;
-    color: var(--text-muted);
-    max-width: 56ch;
-    margin: 0 0 2rem;
-  }
-  .hero-lede b { color: var(--text); font-weight: 500; }
-
-  .roles {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 0 0 2.25rem;
-    padding: 0;
-    list-style: none;
-  }
-  .roles li {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
-    padding: 0.4rem 0.7rem;
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-  }
-  .roles li b { color: var(--text); font-weight: 500; }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.6rem 2.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: var(--text-faint);
-    border-top: 1px solid var(--border);
-    padding-top: 1.2rem;
-  }
-  .hero-meta span b { color: var(--text-muted); font-weight: 500; }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    text-decoration: none;
-    padding: 0.7rem 1.1rem;
-    background: var(--accent);
-    color: var(--accent-on);
-    border: 1px solid var(--accent);
-    transition: background 0.15s ease, color 0.15s ease;
-  }
-  .btn:hover { background: var(--accent-bright); border-color: var(--accent-bright); }
-  .btn.ghost {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--border-strong);
-  }
-  .btn.ghost:hover { border-color: var(--accent); color: var(--accent-bright); }
-  .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.4rem; }
-
-  /* ---------- section shell ---------- */
-  section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
-  section:last-of-type { border-bottom: none; }
-  .section-head { margin-bottom: 2.5rem; }
-  .section-head .eyebrow { margin-bottom: 0.6rem; }
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.9rem;
-    margin: 0;
-    text-wrap: balance;
-  }
-
-  /* ---------- mission log (projects) ---------- */
-  .log {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-  .log::before {
-    content: '';
-    position: absolute;
-    left: 5px;
-    top: 10px;
-    bottom: 10px;
-    width: 1px;
-    background: var(--border-strong);
-  }
-  .entry {
-    position: relative;
-    padding: 0 0 2.75rem 2.25rem;
-  }
-  .entry:last-child { padding-bottom: 0; }
-  .entry::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.4rem;
-    width: 11px;
-    height: 11px;
-    background: var(--bg);
-    border: 2px solid var(--accent);
-  }
-  .entry-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 0.4rem;
-  }
-  .entry-name {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 1.05rem;
-    color: var(--text);
-  }
-  .entry-name .path { color: var(--accent-bright); }
-  .entry-status {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    white-space: nowrap;
-  }
-  .entry-title {
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin: 0 0 0.9rem;
-  }
-  .entry-body {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border);
-    padding: 1.25rem 1.4rem;
-  }
-  .entry-body ul {
-    margin: 0 0 1rem;
-    padding-left: 1.1rem;
-  }
-  .entry-body li { margin-bottom: 0.45rem; color: var(--text); }
-  .entry-body li:last-child { margin-bottom: 0; }
-  .entry-body li::marker { color: var(--accent-bright); }
-  .stack-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    align-items: center;
-    padding-top: 0.9rem;
-    margin-top: 0.9rem;
-    border-top: 1px dashed var(--border-strong);
-  }
-  .stack-row .label {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    color: var(--text-faint);
-    margin-right: 0.3rem;
-  }
-  .tag {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    background: var(--bg-elevated-2);
-    border: 1px solid var(--border);
-    padding: 0.2rem 0.5rem;
-  }
-  .entry-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--accent-bright);
-    text-decoration: none;
-  }
-  .entry-link:hover { text-decoration: underline; }
-  .entry-link::after { content: '↗'; }
-
-  .pubs {
-    margin: 0;
-    padding-left: 1.1rem;
-    list-style: none;
-  }
-  .pubs li {
-    position: relative;
-    margin-bottom: 0.6rem;
-    color: var(--text);
-    font-size: 0.92rem;
-    line-height: 1.55;
-  }
-  .pubs li:last-child { margin-bottom: 0; }
-  .pubs li::before {
-    content: '»';
-    position: absolute;
-    left: -1.1rem;
-    color: var(--accent-bright);
-  }
-  .pub-venue {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.03em;
-    color: var(--accent-bright);
-    background: var(--bg-elevated-2);
-    border: 1px solid var(--border);
-    padding: 0.1rem 0.4rem;
-    margin-right: 0.5rem;
-    white-space: nowrap;
-    vertical-align: middle;
-  }
-
-  /* ---------- about / loadout ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 3rem;
-  }
-  .about-grid p { color: var(--text-muted); max-width: 60ch; }
-  .about-grid p b { color: var(--text); font-weight: 500; }
-  .loadout dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.6rem 1rem;
-    margin: 0 0 1.75rem;
-  }
-  .loadout dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-    padding-top: 0.15rem;
-    white-space: nowrap;
-  }
-  .loadout dd {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-  }
-  .now-box {
-    border: 1px solid var(--border);
-    background: var(--bg-elevated);
-    padding: 1.1rem 1.3rem;
-  }
-  .now-box .eyebrow { font-size: 0.72rem; margin-bottom: 0.8rem; }
-  .now-box ul { margin: 0; padding-left: 1.1rem; }
-  .now-box li { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 0.4rem; }
-  .now-box li::marker { color: var(--accent-bright); }
-  .now-box li:last-child { margin-bottom: 0; }
-
-  @media (max-width: 760px) {
-    .about-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-    nav.primary { display: none; }
-  }
-
-  /* ---------- footer ---------- */
-  footer { padding: 3.5rem 0 4rem; }
-  .footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-  }
-  .footer-quote {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-faint);
-    max-width: 40ch;
-  }
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    align-items: flex-start;
-  }
-  .footer-links a {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    text-decoration: none;
-  }
-  .footer-links a:hover { color: var(--accent-bright); }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luana Carvalho de Almeida · Software para sistemas físicos e aeroespaciais</title>
+<meta name="description" content="Pesquisadora e engenheira de software para sistemas físicos e aeroespaciais: controle embarcado, processamento de sinais e dados. 1ª autora no IAC 2026.">
+<meta name="theme-color" content="#0B0D17">
+<link rel="canonical" href="https://luanaa2005.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://luanaa2005.github.io/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Luana Carvalho de Almeida">
+<meta property="og:description" content="Software para sistemas físicos e aeroespaciais: controle embarcado, processamento de sinais e dados. 1ª autora no IAC 2026.">
+<meta property="og:image" content="https://luanaa2005.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Capa em estilo HQ com o nome Luana Carvalho de Almeida sobre o skyline de Brasília.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/lato-900i.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/curriculo.css">
+<noscript><style>.visor canvas, .visor-legenda, .so-js { display: none !important; }</style></noscript>
+<script type="module" src="js/principal.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Luana Carvalho de Almeida",
+  "url": "https://luanaa2005.github.io/",
+  "image": "https://luanaa2005.github.io/assets/og.png",
+  "email": "mailto:luana.comfort@gmail.com",
+  "jobTitle": "Pesquisadora e engenheira de software",
+  "description": "Pesquisadora e engenheira de software para sistemas físicos e aeroespaciais: controle embarcado, processamento de sinais e dados.",
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidade de Brasília (UnB)" },
+  "knowsAbout": ["Controle embarcado", "Processamento de sinais", "Engenharia de dados", "Sistemas aeroespaciais"],
+  "sameAs": ["https://linkedin.com/in/luana-carvalho-de-almeida-134877234", "https://github.com/luanaa2005"]
+}
+</script>
 </head>
 <body>
-<div class="grid-bg" aria-hidden="true"></div>
+<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
 
-<header>
-  <div class="wrap header-inner">
-    <a href="#top" class="logo">LUANA<b>_</b>CARVALHO</a>
-    <nav class="primary" aria-label="Navegação principal">
-      <a href="#projetos">Projetos</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>em órbita de projetos</span>
+<header class="capa" id="capa">
+  <nav class="topo" data-t-attr="aria-label:nav" aria-label="Principal">
+    <ul class="topo-links">
+      <li><a href="#publicacoes" data-t="nav.pub">Publicações</a></li>
+      <li><a href="#laboratorio" data-t="nav.lab">Laboratório</a></li>
+      <li><a href="#experiencia" data-t="nav.exp">Experiência</a></li>
+      <li><a href="#contato" data-t="nav.contato">Contato</a></li>
+    </ul>
+    <button class="botao-idioma so-js" type="button" lang="en" aria-label="Switch to English">EN</button>
+    <a class="botao-recrutador" href="#curriculo" data-t="nav.recrutador">Modo recrutador</a>
+  </nav>
+  <div class="ceu" id="ceu">
+    <img class="ceu-teia" src="assets/teia.svg" alt="" width="455" height="455">
+    <img class="ceu-cidade" src="assets/skyline.svg" alt="" width="1200" height="136">
+
+    <svg class="ceu-cena ceu-cena-fundo" hidden aria-hidden="true" focusable="false">
+      <g id="satelite"><g class="satelite-deriva" stroke="#05070F" stroke-width="4" stroke-linejoin="round">
+        <path d="M-92 -17H-24V17H-92ZM24 -17H92V17H24Z" fill="#1F4FA3"/>
+        <path d="M-69 -17V17M-46 -17V17M46 -17V17M69 -17V17M-92 0H-24M24 0H92" stroke="#F4F1E8" stroke-width="1.6"/>
+        <path d="M-24 -24H24V24H-24Z" fill="#F4F1E8"/><path d="M-24 8H24V24H-24Z" fill="#E23636"/>
+        <circle cy="-8" r="8" fill="#0B0D17"/><path d="M14 -24L24 -46M-14 -24L-24 -46" stroke="#F4F1E8" stroke-width="3"/>
+      </g></g>
+      <path id="fio" stroke="#F4F1E8" stroke-width="2.5" fill="none"/>
+    </svg>
+    <svg class="ceu-cena" id="cena" hidden aria-hidden="true" focusable="false">
+      <g id="disparos"></g>
+      <g id="aranha" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="none" stroke="#F4F1E8" stroke-width="10"><path d="M0 0C-16 -14 -34 -16 -44 4M0 6C-20 0 -40 4 -48 26M0 10C-18 12 -34 22 -38 46M0 -4C-14 -24 -28 -34 -42 -28"/><path transform="scale(-1 1)" d="M0 0C-16 -14 -34 -16 -44 4M0 6C-20 0 -40 4 -48 26M0 10C-18 12 -34 22 -38 46M0 -4C-14 -24 -28 -34 -42 -28"/></g>
+        <g fill="none" stroke="#05070F" stroke-width="5.5"><path d="M0 0C-16 -14 -34 -16 -44 4M0 6C-20 0 -40 4 -48 26M0 10C-18 12 -34 22 -38 46M0 -4C-14 -24 -28 -34 -42 -28"/><path transform="scale(-1 1)" d="M0 0C-16 -14 -34 -16 -44 4M0 6C-20 0 -40 4 -48 26M0 10C-18 12 -34 22 -38 46M0 -4C-14 -24 -28 -34 -42 -28"/></g>
+        <ellipse class="aranha-corpo" cy="-20" rx="21" ry="26" fill="#E23636" stroke="#05070F" stroke-width="5"/>
+        <path d="M-13 -30Q0 -22 13 -30M-16 -17Q0 -8 16 -17" fill="none" stroke="#05070F" stroke-width="3"/>
+        <circle class="aranha-cabeca" cy="17" r="17" fill="#1F4FA3" stroke="#05070F" stroke-width="5"/>
+        <circle cx="-6.5" cy="20" r="5.5" fill="#fff"/><circle cx="6.5" cy="20" r="5.5" fill="#fff"/>
+        <g id="pupilas" fill="#05070F"><circle cx="-6.5" cy="20" r="2.4"/><circle cx="6.5" cy="20" r="2.4"/></g>
+      </g>
+    </svg>
+    <button class="aranha-botao" id="aranha-botao" type="button" hidden><span class="so-leitor" data-t="aranha">Aranha: lançar teia no nanossatélite</span></button>
+
+    <div class="ceu-texto">
+      <p class="legenda"><span class="terra" data-t="terra">Terra-</span><span class="terras"><span>616</span><span aria-hidden="true">65</span><span aria-hidden="true">1610</span></span> · Brasília, DF</p>
+      <h1 class="nome"><span class="letreiro nome-1" data-texto="Luana">Luana<i aria-hidden="true" data-texto="Luana"></i></span> <span class="letreiro nome-2" data-texto="Carvalho de Almeida">Carvalho de Almeida</span></h1>
+      <p class="posicao" data-t="posicao">Pesquisadora e engenheira de software para sistemas físicos e aeroespaciais</p>
+      <p class="areas" data-t="areas">Controle embarcado, processamento de sinais e dados.</p>
+    </div>
+  </div>
+
+  <a class="selo" href="#publicacoes"><span class="selo-forma"><strong>IAC 2026</strong><span data-t="autora">1ª autora</span></span></a>
+
+  <div class="tira">
+    <div class="tira-contato corte-dir">
+      <p class="tira-acoes">
+        <a class="botao" href="#publicacoes" data-t="ver.pub">Ver publicações</a>
+        <a class="botao botao-claro" href="#contato" data-t="falar">Falar comigo</a>
+      </p>
+      <p class="tira-email"><a href="mailto:luana.comfort@gmail.com">luana.comfort@gmail.com</a></p>
+    </div>
+    <a class="tira-lab corte-esq" style="--miolo:var(--noite)" href="#laboratorio">
+      <svg class="tira-onda" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 84L9 70L18 96L27 78L36 92L45 66L54 88L63 80L72 99L81 74L90 86L99 69L108 95L117 77L126 90L135 64L144 88L153 76L162 97L171 72L180 86L189 50L198 66L207 34L216 48L225 22L234 44L243 28L252 50L261 20L270 40L279 26L288 47L297 18L306 42L315 30L324 49L333 21L342 38L351 25L360 46L369 19L378 41L387 29L396 48L405 22L414 39L423 27L432 45L441 18L450 40L459 30L468 47L477 21L486 37L495 26L504 46L513 20L522 41L531 28L540 48L549 23L558 39L567 25L576 44L585 19L594 38L600 30" fill="none" stroke="#5C8FE8" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M0 83H168C196 83 192 34 224 34H600" fill="none" stroke="#E23636" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+      <span class="tira-lab-texto" data-t="tira">No laboratório, o ruído perde. Venha mexer nos controles.</span>
+    </a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">whoami</p>
-      <h1>Software para voar, medir e decidir.</h1>
-      <p class="hero-lede">
-        Estudante de <b>Engenharia de Software na UnB</b>, atuando em três frentes:
-        robótica aérea autônoma, pesquisa em sistemas espaciais e engenharia de dados.
-      </p>
-      <ul class="roles">
-        <li><b>EDRA</b> — Equipe de Robótica Aérea da UnB</li>
-        <li><b>LaSE</b> — Laboratório de Sistemas Espaciais</li>
-        <li><b>GovHub-br</b> — engenharia de dados públicos</li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn" href="#projetos">Ver projetos</a>
-        <a class="btn ghost" href="https://github.com/luanaa2005" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <div class="hero-meta">
-        <span><b>Local</b> — Brasília, DF · Brasil</span>
-        <span><b>Foco atual</b> — odometria com LiDAR, arquitetura de software aeroespacial</span>
-      </div>
-    </div>
-  </section>
-
-  <section id="projetos">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">cd projects/ &amp;&amp; ls</p>
-        <h2>Registro de missões</h2>
-      </div>
-
-      <div class="log">
-        <article class="entry">
-          <div class="entry-head">
-            <span class="entry-name"><span class="path">edra/</span></span>
-            <span class="entry-status">status: ativo</span>
-          </div>
-          <p class="entry-title">Controle do sistema embarcado do drone autônomo (CBR, SAE BRASIL)</p>
-          <div class="entry-body">
-            <p style="margin:0 0 0.9rem; color:var(--text-muted);">Atuação na parte de controle do sistema embarcado da equipe, cobrindo decisão e execução de manobras autônomas:</p>
-            <ul>
-              <li>Árvores de comportamento com py_trees integradas a ROS2</li>
-              <li>Simulação em PX4 + Gazebo Harmonic, incluindo scripts de missão e controlador PD para manobras específicas</li>
-              <li>Diagnóstico embarcado: comunicação Raspberry Pi ↔ estação em solo via HTTP</li>
-            </ul>
-            <div class="stack-row">
-              <span class="label">stack:</span>
-              <span class="tag">ROS2</span><span class="tag">PX4</span><span class="tag">Gazebo</span>
-              <span class="tag">py_trees</span><span class="tag">Docker</span>
-            </div>
-            <a class="entry-link" href="https://github.com/luanaa2005/controle_e_sistemas_embarcados" target="_blank" rel="noopener">ver repositório</a>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <span class="entry-name"><span class="path">lase-microthrust-balance/</span></span>
-            <span class="entry-status">2 publicações — ReLaCa · IAC 2026</span>
-          </div>
-          <p class="entry-title">Arquitetura de software para bancada de medição de microempuxo</p>
-          <div class="entry-body">
-            <p style="margin:0 0 0.9rem; color:var(--text-muted);">Pipeline de automação metrológica em Python para bancadas de microempuxo (µN) usadas na caracterização de propulsores elétricos para nanosatélites — usado por pesquisadores não necessariamente de software:</p>
-            <ul>
-              <li>Análise espectral via FFT para identificar as frequências naturais da estrutura</li>
-              <li>Filtro Butterworth de 5ª ordem (zero-phase) + Filtro de Kalman sintonizado via Gêmeo Digital</li>
-              <li>Gestão metrológica de incerteza conforme o GUM, com rastreabilidade completa dos parâmetros</li>
-              <li>Calibração eletrostática automática in situ (ECD) — elimina erros de massa adicionada e atrito</li>
-              <li>Detecção de anomalias em tempo real por análise de resíduos</li>
-              <li>Interface Streamlit: telemetria + geração automática de relatórios em PDF</li>
-            </ul>
-            <div class="stack-row" style="display:block;">
-              <span class="label" style="display:block; margin-bottom:0.6rem;">publicações:</span>
-              <ul class="pubs">
-                <li><span class="pub-venue">XI ReLaCa ESPACIO</span>Arquitetura de Software Integrada para Automação Metrológica e Tratamento de Ruídos em Bancadas de Microempuxo — 1ª autora</li>
-                <li><span class="pub-venue">IAC 2026</span>Integrated Software Architecture for Autonomous Metrology, Real-Time Signal Processing, and Anomaly Detection in Micro-Newton Thrust Stands — 1ª autora, IAF Space Propulsion Symposium</li>
-              </ul>
-            </div>
-            <div class="stack-row">
-              <span class="label">stack:</span>
-              <span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">NumPy/SciPy</span>
-            </div>
-            <a class="entry-link" href="https://github.com/luanaa2005/Balanca-de-microempuxo-UnB" target="_blank" rel="noopener">ver repositório</a>
-          </div>
-        </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <span class="entry-name"><span class="path">exoterra/</span></span>
-            <span class="entry-status">iniciação científica — COSMOS × LaSE</span>
-          </div>
-          <p class="entry-title">Simulador 3D de solo lunar deformável em tempo real</p>
-          <div class="entry-body">
-            <p style="margin:0 0 0.9rem; color:var(--text-muted);">Plataforma de simulação para validar algoritmos de navegação autônoma de rovers lunares sob o Acordo Artemis. Responsável pela arquitetura geral do sistema, GUI e pipeline de visualização 3D:</p>
-            <ul>
-              <li>Loader paramétrico de modelos de rovers em glTF 2.0, com parser de metadados e articulações cinemáticas</li>
-              <li>Renderização de terreno a partir de mapas de elevação reais da missão LRO/NASA</li>
-              <li>Shaders para iluminação solar lunar (sem atmosfera, contraste crítico de superfície)</li>
-              <li>Deformação dinâmica contínua de malha (regolito) na GPU, integrando via GDExtension (C++) com a lib de física granular ExoPhysics</li>
-              <li>Meta de performance: Fator de Tempo Real (FTR) inferior a 1.0</li>
-            </ul>
-            <div class="stack-row">
-              <span class="label">stack:</span>
-              <span class="tag">C++</span><span class="tag">Godot Engine</span><span class="tag">GDExtension</span><span class="tag">glTF 2.0</span><span class="tag">GPU/shaders</span>
+<main id="conteudo">
+  <section class="jornal" id="publicacoes" aria-labelledby="jornal-titulo">
+    <div class="folha">
+      <p class="folha-topo"><span data-t="j.edicao">Edição nº 15</span> <span class="folha-lema" data-t="j.lema">O jornal que desconfia até do sensor</span> <span data-t="j.preco">12 centavos</span></p>
+      <h2 class="folha-nome" id="jornal-titulo"><span class="folha-secao" data-t="nav.pub">Publicações</span> <span lang="pt-BR">Clarim Diário</span></h2>
+      <div class="folha-corpo">
+        <article class="materia materia-capa">
+          <p class="manchete" data-t="j.m1">Ela mede micronewtons: <em>ameaça ou perigo?</em></p>
+          <div class="materia-colunas">
+            <figure>
+              <img src="assets/bancada.svg" width="560" height="280" loading="lazy" alt="Ilustração de uma balança com propulsor e, abaixo, um sinal ruidoso que vira uma curva limpa." data-t-attr="alt:j.alt">
+              <figcaption data-t="j.legenda">Ilustração. Nenhum micronewton foi ferido.</figcaption>
+            </figure>
+            <div class="fatos">
+              <p class="fatos-rotulo" data-t="j.fatos">O que de fato aconteceu</p>
+              <h3 lang="en">Integrated Software Architecture for Autonomous Metrology, Real-Time Signal Processing, and Anomaly Detection in Micro-Newton Thrust Stands</h3>
+              <p data-t="p1.dados"><strong>1ª autora.</strong> Anais do IAC 2026 (77th International Astronautical Congress), Space Propulsion Symposium, Antalya, Turquia. Apresentação interativa.</p>
+              <p class="fatos-links"><a class="botao" href="https://dl.iafastro.directory/event/IAC-2026/paper/117249/" data-t="p1.pagina">Página do artigo</a> <a href="https://iafastro.directory/iac/paper/id/117249/abstract-pdf/IAC-26,C4,IP,21,x117249.brief.pdf" data-t="p1.resumo">Resumo gratuito (PDF)</a></p>
             </div>
           </div>
         </article>
-
-        <article class="entry">
-          <div class="entry-head">
-            <span class="entry-name"><span class="path">govhub-br/</span></span>
-            <span class="entry-status">status: ativo</span>
+        <article class="materia materia-lado">
+          <p class="manchete" data-t="j.m2">Ruído foge da bancada <em>Filtro é o principal suspeito</em></p>
+          <div class="fatos">
+            <p class="fatos-rotulo" data-t="j.fatos">O que de fato aconteceu</p>
+            <h3 lang="pt-BR">Arquitetura de Software Integrada para Automação Metrológica e Tratamento de Ruídos em Bancadas de Microempuxo</h3>
+            <p data-t="p2.dados"><strong>1ª autora.</strong> XI ReLaCa Espacio, 2026. Apresentação oral.</p>
           </div>
-          <p class="entry-title">Engenharia de dados para dados públicos</p>
-          <div class="entry-body">
-            <p style="margin:0 0 0.9rem; color:var(--text-muted);">DAGs de ingestão de dados governamentais no Apache Airflow:</p>
-            <ul>
-              <li>Ingestão de dados e validação explícita de schema por tabela</li>
-              <li>Debugging de casos reais: BOM em CSVs do governo, BadZipFile, schemas divergentes</li>
-            </ul>
-            <div class="stack-row">
-              <span class="label">stack:</span>
-              <span class="tag">Apache Airflow</span><span class="tag">PostgreSQL</span><span class="tag">Python</span>
-            </div>
-          </div>
+          <blockquote class="berro"><p data-t="j.berro">“Quero gráficos com barra de erro!”</p><footer data-t="j.editor">o editor, aos berros</footer></blockquote>
         </article>
       </div>
     </div>
   </section>
 
-  <section id="sobre">
-    <div class="wrap about-grid">
-      <div>
-        <div class="section-head">
-          <p class="eyebrow">cat sobre.md</p>
-          <h2>Sobre</h2>
+  <section class="lab" id="laboratorio" aria-labelledby="lab-titulo">
+    <h2 class="titulo letreiro" id="lab-titulo" data-texto="Laboratório" data-t="nav.lab">Laboratório</h2>
+    <p class="subtitulo" data-t="lab.sub">Três simulações didáticas sobre o que eu faço. Não são o código de produção dos laboratórios.</p>
+
+    <article class="demo demo-kalman" id="sentido-aranha" aria-labelledby="kalman-titulo">
+      <div class="demo-abre">
+        <p class="etiqueta" data-t="etiqueta">Simulação didática</p>
+        <h3 id="kalman-titulo" data-t="k.titulo">Sentido aranha <span>Filtro de Kalman ao vivo</span></h3>
+        <svg class="mascote" id="kalman-mascote" viewBox="-75 -78 150 128" aria-hidden="true" focusable="false">
+          <g class="mascote-sentido" fill="none" stroke="#05070F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M-40 -34L-47 -36L-46 -45L-56 -45L-55 -54L-64 -56M-15 -47L-19 -53L-13 -60L-21 -65L-15 -73M15 -47L19 -53L13 -60L21 -65L15 -73M40 -34L47 -36L46 -45L56 -45L55 -54L64 -56"/></g>
+          <g fill="none" stroke="#05070F" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M-26 14C-44 2 -56 8 -64 26M-24 24C-40 20 -48 28 -52 44M26 14C44 2 56 8 64 26M24 24C40 20 48 28 52 44"/></g>
+          <circle r="36" cy="6" fill="#1F4FA3" stroke="#05070F" stroke-width="6"/><circle cx="-14" cy="4" r="12" fill="#fff"/><circle cx="14" cy="4" r="12" fill="#fff"/><circle cx="-11" cy="6" r="5" fill="#05070F"/><circle cx="11" cy="6" r="5" fill="#05070F"/>
+        </svg>
+        <p class="fala" data-t="k.fala">O sensor treme o tempo todo. O filtro junta cada leitura com o que a física espera e aponta onde o valor real está.</p>
+      </div>
+
+      <div class="visor" id="visor">
+        <canvas id="kalman-tela" role="img" data-t-attr="aria-label:k.tela" aria-label="Gráfico dos últimos 10 segundos com o sinal bruto do sensor, o valor real e a estimativa do filtro de Kalman."></canvas>
+        <ul class="visor-legenda">
+          <li class="l-bruto" data-t="k.bruto">Sinal bruto</li>
+          <li class="l-real" data-t="k.real">Valor real</li>
+          <li class="l-estimativa" data-t="k.est">Estimativa</li>
+        </ul>
+        <noscript><p class="visor-aviso">Esta simulação precisa de JavaScript. O princípio está explicado em “Como funciona”.</p></noscript>
+      </div>
+
+      <div class="painel corte-dir" id="kalman-painel" hidden>
+        <button class="botao botao-propulsor" id="kalman-propulsor" type="button">Ligar propulsor</button>
+        <label class="chave"><input type="checkbox" role="switch" id="kalman-filtro" checked> <span data-t="k.filtro">Filtro de Kalman</span></label>
+        <div class="deslizante">
+          <label for="kalman-ruido" data-t="k.ruido">Ruído do sensor</label>
+          <output id="kalman-ruido-valor" for="kalman-ruido">0,05</output>
+          <input type="range" id="kalman-ruido" min="0" max="0.15" step="0.01" value="0.05">
         </div>
-        <p>
-          Trabalho na fronteira entre <b>software e hardware real</b>: código que precisa decidir em
-          voo, medir sinais físicos com ruído de laboratório, ou lidar com dados públicos bagunçados.
-          Gosto de projetos onde o software não é o produto final, mas a camada que faz um sistema
-          físico funcionar de verdade — um drone, uma bancada de sensores, um satélite simulado.
-        </p>
-        <p>
-          Atualmente dividindo o tempo entre a <b>EDRA</b> (competições de VANTs autônomos), o
-          <b>LaSE</b> (pesquisa em sistemas espaciais) e o <b>GovHub-br</b> (dados públicos).
-        </p>
+        <button class="botao-texto" id="kalman-pausa" type="button">Pausar</button>
       </div>
-      <div class="loadout">
-        <dl>
-          <dt>Linguagens</dt>
-          <dd>Python · C++ · TypeScript · C</dd>
-          <dt>Robótica / Sim.</dt>
-          <dd>ROS2 · PX4 · Gazebo · py_trees</dd>
-          <dt>Dados</dt>
-          <dd>Apache Airflow · PostgreSQL · Streamlit</dd>
-          <dt>Outros</dt>
-          <dd>Docker · Godot Engine · OpenCV</dd>
-        </dl>
-        <div class="now-box">
-          <p class="eyebrow" style="margin-bottom:0.6rem;">cat now.md</p>
-          <ul>
-            <li>ICP (Iterative Closest Point) para odometria com LiDAR</li>
-            <li>Arquitetura de software para sistemas aeroespaciais</li>
-            <li>Godot Engine + GDExtension para visualização científica</li>
+
+      <div class="placar corte-esq" style="--miolo:var(--azul)" id="kalman-placar" hidden>
+        <p class="placar-titulo" data-t="k.rms">Erro RMS, últimos 4 s</p>
+        <p class="placar-item placar-bruto"><span data-t="k.b">Bruto</span> <strong id="rms-bruto">–</strong></p>
+        <p class="placar-item placar-filtrado"><span data-t="k.f">Filtrado</span> <strong id="rms-filtrado">–</strong></p>
+        <p class="placar-nota" id="rms-nota"></p>
+      </div>
+      <p class="so-leitor" role="status" id="kalman-aviso"></p>
+
+      <section class="projeto" aria-labelledby="k-projeto">
+        <p class="projeto-rotulo" data-t="proj.rotulo">Na vida real</p>
+        <h4 id="k-projeto" data-t="k.pt">Software da bancada de microempuxo</h4>
+        <p data-t="k.pd">Trabalho em equipe no LaSE, UnB: FFT, Butterworth de 5ª ordem, Kalman com gêmeo digital, incerteza conforme o GUM, interface em Streamlit e relatório PDF.</p>
+        <p data-t="k.pn">A calibração eletrostática é simulada, ainda sem validação em hardware.</p>
+        <div class="projeto-pe"><p class="projeto-stack">Python · MATLAB · Streamlit</p>
+        <p class="projeto-links"><a href="https://github.com/lase-unb/Integrated-Software-Architecture-for-Micro-Thrust-Balance" data-t="proj.codigo.k">Código no GitHub</a> <a href="#exp-lase" data-t="k.pe">Minha atuação no LaSE</a></p></div>
+      </section>
+      <details class="tecnico">
+        <summary data-t="como">Como funciona</summary>
+        <div class="tecnico-corpo">
+          <p data-t="k.t1">Filtro linear com três estados: posição, velocidade e <strong>ponto de equilíbrio</strong>. O terceiro é o que importa. Quando o propulsor liga, o equilíbrio da balança muda. Um modelo só com posição e velocidade supõe equilíbrio em zero, puxa a estimativa para baixo e erra o degrau.</p>
+          <pre tabindex="0" role="group" data-t-attr="aria-label:k.mat" aria-label="Matrizes do modelo"><code>w = 2π · 0,25 Hz     dt = 1/50 s
+
+A = [    1      dt     0    ]
+    [ −w²·dt    1    w²·dt  ]
+    [    0      0      1    ]
+
+H = [1 0 0]   Q = 1e-4 · I   R = 1e-2</code></pre>
+          <p data-t="k.t2">O valor real é um degrau de 0,5 somado a uma oscilação de 0,02 a 0,25 Hz. O ruído é gaussiano, com desvio padrão 0,05 na posição inicial do controle. As unidades são arbitrárias.</p>
+          <p data-t="k.t3">Depois do degrau, a estimativa alcança o novo valor em cerca de 0,3 s, mas ainda oscila. O erro filtrado só volta ao normal depois de uns 3 s. As linhas que vibram na ponta da curva aparecem quando a leitura foge mais de três desvios do previsto.</p>
+        </div>
+      </details>
+
+    </article>
+
+    <article class="demo demo-drone" id="voo" aria-labelledby="drone-titulo">
+      <div class="visor visor-drone" id="drone-visor">
+        <img class="visor-cidade" src="assets/skyline.svg" width="1200" height="136" alt="" loading="lazy">
+        <canvas id="drone-tela" role="img" data-t-attr="aria-label:d.tela" aria-label="Drone em voo sobre Brasília tentando ficar parado em um alvo enquanto o vento o empurra."></canvas>
+        <noscript><p class="visor-aviso">Esta simulação precisa de JavaScript. O princípio está explicado em “Como funciona”.</p></noscript>
+      </div>
+      <div class="demo-abre demo-abre-azul">
+        <p class="etiqueta" data-t="etiqueta">Simulação didática</p>
+        <h3 id="drone-titulo" data-t="d.titulo">Voo sobre Brasília <span>Controle PID contra o vento</span></h3>
+        <p class="fala" data-t="d.fala">O drone precisa ficar parado no alvo. P puxa de volta, I vence o vento que não para e D freia antes de passar do ponto.</p>
+      </div>
+      <div class="erro corte-dir so-js" style="--miolo:var(--noite)">
+        <p class="erro-titulo"><span data-t="d.erro">Distância do alvo</span> <strong id="drone-erro">–</strong></p>
+        <canvas id="drone-grafico" role="img" data-t-attr="aria-label:d.grafico" aria-label="Gráfico da distância até o alvo nos últimos 12 segundos."></canvas>
+        <p class="erro-situacao" id="drone-situacao" role="status"></p>
+      </div>
+      <div class="painel painel-drone corte-esq so-js">
+        <div class="deslizante"><label for="drone-p" data-t="d.p">P, força de volta</label><output id="drone-p-valor" for="drone-p">4,0</output><input type="range" id="drone-p" min="0" max="15" step="0.5" value="4"></div>
+        <div class="deslizante"><label for="drone-i" data-t="d.i">I, memória do erro</label><output id="drone-i-valor" for="drone-i">1,5</output><input type="range" id="drone-i" min="0" max="8" step="0.5" value="1.5"></div>
+        <div class="deslizante"><label for="drone-d" data-t="d.d">D, freio</label><output id="drone-d-valor" for="drone-d">3,5</output><input type="range" id="drone-d" min="0" max="8" step="0.5" value="3.5"></div>
+        <div class="painel-botoes">
+          <button class="botao" id="drone-rajada" type="button" data-t="d.rajada">Soltar rajada</button>
+          <button class="botao botao-claro" id="drone-ganhos" type="button">Estragar ganhos</button>
+          <button class="botao-texto" id="drone-pausa" type="button">Pausar</button>
+        </div>
+      </div>
+      <section class="projeto" aria-labelledby="d-projeto">
+        <p class="projeto-rotulo" data-t="proj.rotulo">Na vida real</p>
+        <h4 id="d-projeto" data-t="d.pt">Controle e sistemas embarcados</h4>
+        <p data-t="d.pd">Projeto trainee da EDRA, robótica aérea da UnB: controle, lógica de missão e simulação de um drone autônomo.</p>
+        <div class="projeto-pe"><p class="projeto-stack">Python · C++ · ROS 2 · PX4 · Gazebo</p>
+        <p class="projeto-links"><a href="https://github.com/luanaa2005/controle_e_sistemas_embarcados" data-t="proj.codigo.d">Código no GitHub</a> <a href="#exp-edra" data-t="d.pe">Minha atuação na EDRA</a></p></div>
+      </section>
+      <details class="tecnico">
+        <summary data-t="como">Como funciona</summary>
+        <div class="tecnico-corpo">
+          <p data-t="d.t1">O drone é um corpo rígido no plano vertical. O PID de posição pede uma aceleração, que vira inclinação e empuxo. Uma malha interna fixa cuida da atitude, e os motores respondem com 80 ms de atraso.</p>
+          <pre tabindex="0" role="group" data-t-attr="aria-label:d.mat" aria-label="Lei de controle"><code data-t="d.formula">a = P·e + I·∫e dt − D·v
+
+inclinação = atan(aₓ / g)      máx. 40°
+empuxo     = (g + a_y) / cos θ  máx. 2 g</code></pre>
+          <p data-t="d.t2">Nada é roteirizado. Sem D, o atraso dos motores alimenta a oscilação até o drone bater na borda do quadro, e aí os motores cortam. Sem I, sobra um erro constante porque o vento médio nunca some. O D age sobre a velocidade, não sobre o erro, para evitar trancos.</p>
+          <p data-t="d.t3">O vento tem média de 1,8 m/s, turbulência aleatória e rajadas de mais 8 m/s por 1,1 s.</p>
+        </div>
+      </details>
+    </article>
+
+    <article class="demo demo-teia" id="teia" aria-labelledby="teia-titulo">
+      <div class="demo-abre demo-abre-noite">
+        <p class="etiqueta" data-t="etiqueta">Simulação didática</p>
+        <h3 id="teia-titulo" data-t="t.titulo">Teia de dados <span>Um pipeline que desconfia</span></h3>
+        <p class="fala" data-t="t.fala">Dado público pode chegar com defeito. A teia prende o problema na etapa certa, antes que ele vire número errado em um painel.</p>
+      </div>
+      <div class="injecao so-js" role="group" data-t-attr="aria-label:t.grupo" aria-label="Escolha o arquivo que entra no pipeline">
+        <p class="injecao-titulo" data-t="t.escolha">Mande um arquivo para a teia:</p>
+        <button class="botao" type="button" data-defeito="nenhum" data-t="t.limpo">Arquivo limpo</button>
+        <button class="botao botao-claro" type="button" data-defeito="bom" data-t="t.bom">Com BOM escondido</button>
+        <button class="botao botao-claro" type="button" data-defeito="zip" data-t="t.zip">ZIP corrompido</button>
+        <button class="botao botao-claro" type="button" data-defeito="schema" data-t="t.schema">Schema divergente</button>
+      </div>
+      <div class="teia-quadro" id="teia-quadro">
+        <svg class="teia-fios" id="teia-fios" aria-hidden="true" focusable="false"></svg>
+        <ol class="nos">
+          <li class="no" data-etapa="ingestao">
+            <svg class="no-teia" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="44"/><path d="M0 0L46 0M0 0L32.5 32.5M0 0L0 46M0 0L-32.5 32.5M0 0L-46 0M0 0L-32.5 -32.5M0 0L0 -46M0 0L32.5 -32.5M16 0Q13 5 11.3 11.3Q5 13 0 16Q-5 13 -11.3 11.3Q-13 5 -16 0Q-13 -5 -11.3 -11.3Q-5 -13 0 -16Q5 -13 11.3 -11.3Q13 -5 16 0M30 0Q25 10 21 21Q10 25 0 30Q-10 25 -21 21Q-25 10 -30 0Q-25 -10 -21 -21Q-10 -25 0 -30Q10 -25 21 -21Q25 -10 30 0"/></svg>
+            <div class="no-texto"><h4 data-t="t.ingestao">Ingestão</h4><p data-t="t.ingestao.d">Abre o ZIP, confere o CRC e lê o texto.</p><p class="no-resultado" aria-live="polite"></p></div>
+          </li>
+          <li class="no" data-etapa="validacao">
+            <svg class="no-teia" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="44"/><path d="M0 0L46 0M0 0L32.5 32.5M0 0L0 46M0 0L-32.5 32.5M0 0L-46 0M0 0L-32.5 -32.5M0 0L0 -46M0 0L32.5 -32.5M16 0Q13 5 11.3 11.3Q5 13 0 16Q-5 13 -11.3 11.3Q-13 5 -16 0Q-13 -5 -11.3 -11.3Q-5 -13 0 -16Q5 -13 11.3 -11.3Q13 -5 16 0M30 0Q25 10 21 21Q10 25 0 30Q-10 25 -21 21Q-25 10 -30 0Q-25 -10 -21 -21Q-10 -25 0 -30Q10 -25 21 -21Q25 -10 30 0"/></svg>
+            <div class="no-texto"><h4 data-t="t.validacao">Validação</h4><p data-t="t.validacao.d">Compara o cabeçalho com o contrato.</p><p class="no-resultado" aria-live="polite"></p></div>
+          </li>
+          <li class="no" data-etapa="transformacao">
+            <svg class="no-teia" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="44"/><path d="M0 0L46 0M0 0L32.5 32.5M0 0L0 46M0 0L-32.5 32.5M0 0L-46 0M0 0L-32.5 -32.5M0 0L0 -46M0 0L32.5 -32.5M16 0Q13 5 11.3 11.3Q5 13 0 16Q-5 13 -11.3 11.3Q-13 5 -16 0Q-13 -5 -11.3 -11.3Q-5 -13 0 -16Q5 -13 11.3 -11.3Q13 -5 16 0M30 0Q25 10 21 21Q10 25 0 30Q-10 25 -21 21Q-25 10 -30 0Q-25 -10 -21 -21Q-10 -25 0 -30Q10 -25 21 -21Q25 -10 30 0"/></svg>
+            <div class="no-texto"><h4 data-t="t.transformacao">Transformação</h4><p data-t="t.transformacao.d">Remove repetidas e converte valores.</p><p class="no-resultado" aria-live="polite"></p></div>
+          </li>
+          <li class="no" data-etapa="publicacao">
+            <svg class="no-teia" viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><circle r="44"/><path d="M0 0L46 0M0 0L32.5 32.5M0 0L0 46M0 0L-32.5 32.5M0 0L-46 0M0 0L-32.5 -32.5M0 0L0 -46M0 0L32.5 -32.5M16 0Q13 5 11.3 11.3Q5 13 0 16Q-5 13 -11.3 11.3Q-13 5 -16 0Q-13 -5 -11.3 -11.3Q-5 -13 0 -16Q5 -13 11.3 -11.3Q13 -5 16 0M30 0Q25 10 21 21Q10 25 0 30Q-10 25 -21 21Q-25 10 -30 0Q-25 -10 -21 -21Q-10 -25 0 -30Q10 -25 21 -21Q25 -10 30 0"/></svg>
+            <div class="no-texto"><h4 data-t="t.publicacao">Publicação</h4><p data-t="t.publicacao.d">Entrega a tabela conferida.</p><p class="no-resultado" aria-live="polite"></p></div>
+          </li>
+        </ol>
+        <div class="pacote" id="pacote" aria-hidden="true" hidden><span>lote_42.zip</span></div>
+      </div>
+      <div class="publicado so-js" id="publicado">
+        <p class="publicado-titulo" id="publicado-titulo" role="status">Nada publicado ainda.</p>
+        <table hidden id="publicado-tabela"><thead><tr><th scope="col">acao</th><th scope="col">uf</th><th scope="col">valor</th></tr></thead><tbody></tbody></table>
+        <p class="publicado-nota" data-t="t.ficticio">Os dados são fictícios. Os defeitos, não.</p>
+      </div>
+      <section class="projeto" aria-labelledby="t-projeto">
+        <p class="projeto-rotulo" data-t="proj.rotulo">Na vida real</p>
+        <h4 id="t-projeto" data-t="t.pt">GovHub-br</h4>
+        <p data-t="t.pd">Trabalho em equipe no Lab Livre, com o Ministério da Igualdade Racial: ingestão, transformação e testes de dados públicos, com casos reais de BOM em CSV, ZIP corrompido e schema divergente.</p>
+        <div class="projeto-pe"><p class="projeto-stack">Airflow · dbt · Docker · Python · SQL</p>
+        <p class="projeto-links"><a href="https://github.com/GovHub-br/data-application-mir" data-t="proj.codigo.t">Código no GitHub</a> <a href="#exp-lablivre" data-t="t.pe">Minha atuação no Lab Livre</a></p></div>
+      </section>
+      <details class="tecnico">
+        <summary data-t="como">Como funciona</summary>
+        <div class="tecnico-corpo">
+          <p data-t="t.t1">Cada clique monta um ZIP de verdade na memória do navegador, com um CSV dentro, e estraga os bytes conforme o defeito. As quatro etapas só veem esses bytes. Nenhuma recebe a informação de qual botão foi apertado.</p>
+          <ul class="tecnico-lista">
+            <li data-t="t.t2"><strong>ZIP corrompido:</strong> a ingestão recalcula o CRC-32 e compara com o do cabeçalho. Se não bate, o arquivo vai para quarentena.</li>
+            <li data-t="t.t3"><strong>BOM:</strong> três bytes invisíveis (EF BB BF) mudam o nome da primeira coluna. A ingestão remove e registra.</li>
+            <li data-t="t.t4"><strong>Schema divergente:</strong> a validação compara o cabeçalho com o contrato e barra a carga, com a lista de colunas que faltam e sobram.</li>
           </ul>
         </div>
-      </div>
+      </details>
+    </article>
+  </section>
+
+  <section class="experiencia" id="experiencia" aria-labelledby="exp-titulo">
+    <h2 class="titulo letreiro" id="exp-titulo" data-texto="Experiência" data-t="nav.exp">Experiência</h2>
+    <p class="subtitulo" data-t="exp.sub">Amigona da vizinhança, da bancada ao céu.</p>
+    <ol class="tempo">
+      <li class="cena-exp exp-lase corte-dir" id="exp-lase" style="--miolo:var(--papel)">
+        <p class="data" data-t="lase.data">Ago/2025 – atual</p>
+        <h3 data-t="lase.cargo">Pesquisadora em engenharia de software aeroespacial</h3>
+        <p class="lugar" data-t="lase.lugar">LaSE, Laboratório de Sistemas Espaciais, UnB</p>
+        <p data-t="lase.d">Automação metrológica de bancada de microempuxo para nanossatélites. O software filtra o sinal, calcula a incerteza e gera o relatório.</p>
+        <img src="assets/satelite.svg" width="200" height="90" alt="" loading="lazy">
+      </li>
+      <li class="cena-exp exp-lablivre corte-esq" id="exp-lablivre" style="--miolo:var(--azul)">
+        <p class="data" data-t="ll.data">Atual</p>
+        <h3 data-t="ll.cargo">Engenheira de dados</h3>
+        <p class="lugar" data-t="ll.lugar">Lab Livre, UnB</p>
+        <p data-t="ll.d">Pipelines do GovHub-br com o Ministério da Igualdade Racial, para transparência governamental.</p>
+      </li>
+      <li class="cena-exp exp-edra" id="exp-edra">
+        <img src="assets/drone.svg" width="200" height="90" alt="" loading="lazy">
+        <div>
+          <p class="data" data-t="edra.data">Mai/2025 – out/2026, em pausa</p>
+          <h3 data-t="edra.cargo">Controle e sistemas embarcados</h3>
+          <p class="lugar" data-t="edra.lugar">EDRA, robótica aérea, UnB</p>
+          <p data-t="edra.d">Comecei como trainee líder. PID, controle de atitude e posição, simulação em Gazebo e integração ROS 2 + PX4 + Pixhawk.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="ficha" id="formacao" aria-labelledby="ficha-titulo">
+    <h2 class="titulo letreiro" id="ficha-titulo" data-texto="Stack e formação" data-t="ficha">Stack e formação</h2>
+    <div class="ficha-quadros">
+      <section class="ficha-stack">
+        <h3 data-t="stack.t">Stack <span>lançadores de teia</span></h3>
+        <dl>
+          <div><dt data-t="stack.a">Linguagens</dt><dd>Python, C, C++, SQL</dd></div>
+          <div><dt data-t="stack.b">Voo e simulação</dt><dd>ROS 2, PX4, Gazebo</dd></div>
+          <div><dt data-t="stack.c">Dados</dt><dd>Airflow, dbt, Docker</dd></div>
+          <div><dt data-t="stack.d">Base e escrita</dt><dd>Linux, Git, LaTeX, MATLAB</dd></div>
+        </dl>
+      </section>
+      <section class="ficha-formacao">
+        <h3 data-t="form.t">Formação <span>história de origem</span></h3>
+        <ul>
+          <li data-t="form.1"><strong>Engenharia de Software</strong>, UnB. Ago/2024 – ago/2029, 5º semestre.</li>
+          <li data-t="form.2"><strong>Tecnóloga em Análise e Desenvolvimento de Sistemas</strong>, UCB. Jan/2026.</li>
+        </ul>
+      </section>
+      <section class="ficha-monitoria">
+        <h3 data-t="mon.t">Monitoria na UnB</h3>
+        <ul>
+          <li data-t="mon.1"><strong>Fundamentos de Arquitetura de Computadores.</strong> Ago/2026 – atual.</li>
+          <li data-t="mon.2"><strong>Estruturas de Dados 1.</strong> Mar – jul/2026.</li>
+        </ul>
+      </section>
+      <section class="ficha-mentoria">
+        <h3 data-t="men.t">Mentoria</h3>
+        <ul><li data-t="men.1"><strong>Techschool 2026</strong>, GRACE ICMC-USP. Fev – abr/2026.</li></ul>
+      </section>
     </div>
   </section>
 </main>
 
-<footer id="contato">
-  <div class="wrap footer-inner">
-    <p class="footer-quote">"building systems that go beyond the ground"</p>
-    <div class="footer-links">
-      <a href="https://www.linkedin.com/in/luana-carvalho-de-almeida-134877234" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/luanaa2005" target="_blank" rel="noopener">GitHub ↗</a>
-    </div>
-  </div>
+<footer class="contato" id="contato">
+  <img class="contato-teia" src="assets/teia.svg" alt="" width="455" height="455" loading="lazy">
+  <h2 class="titulo letreiro" data-texto="Contato" data-t="nav.contato">Contato</h2>
+  <p class="contato-frase" data-t="con.frase">Pesquisa, engenharia ou uma boa conversa sobre ruído de sensor.</p>
+  <p class="contato-email"><a href="mailto:luana.comfort@gmail.com">luana.comfort@gmail.com</a> <button class="botao so-js" id="copiar" type="button" data-t="con.copiar">Copiar e-mail</button> <span class="contato-aviso" id="copiar-aviso" role="status"></span></p>
+  <p class="contato-links"><a href="https://linkedin.com/in/luana-carvalho-de-almeida-134877234">LinkedIn</a> <a href="https://github.com/luanaa2005">GitHub</a> <a href="#curriculo" data-t="con.cv">Currículo em uma página</a></p>
+  <p class="contato-fim" data-t="con.fim">Com grandes poderes vêm grandes responsabilidades. Com grandes medições, incerteza expandida (k = 2).</p>
 </footer>
+
+<article class="curriculo" id="curriculo" aria-labelledby="cv-nome">
+  <div class="cv-barra">
+    <a href="#capa" data-t="cv.voltar">Voltar ao site em quadrinhos</a>
+    <button class="cv-imprimir so-js" type="button" id="imprimir" data-t="cv.pdf">Salvar em PDF</button>
+    <button class="botao-idioma so-js" type="button" lang="en" aria-label="Switch to English">EN</button>
+  </div>
+  <header>
+    <h2 id="cv-nome">Luana Carvalho de Almeida</h2>
+    <p class="cv-posicao" data-t="posicao">Pesquisadora e engenheira de software para sistemas físicos e aeroespaciais</p>
+    <p class="cv-contato"><a href="mailto:luana.comfort@gmail.com">luana.comfort@gmail.com</a> <a href="https://luanaa2005.github.io">luanaa2005.github.io</a> <a href="https://github.com/luanaa2005">github.com/luanaa2005</a> <a href="https://linkedin.com/in/luana-carvalho-de-almeida-134877234">linkedin.com/in/luana-carvalho-de-almeida-134877234</a></p>
+  </header>
+  <section><h3 data-t="nav.pub">Publicações</h3>
+    <p><strong lang="en">Integrated Software Architecture for Autonomous Metrology, Real-Time Signal Processing, and Anomaly Detection in Micro-Newton Thrust Stands.</strong> <span data-t="cv.p1">1ª autora. Anais do IAC 2026 (77th International Astronautical Congress), Space Propulsion Symposium, Antalya, Turquia. Apresentação interativa.</span> <a href="https://dl.iafastro.directory/event/IAC-2026/paper/117249/">dl.iafastro.directory/event/IAC-2026/paper/117249</a></p>
+    <p><strong lang="pt-BR">Arquitetura de Software Integrada para Automação Metrológica e Tratamento de Ruídos em Bancadas de Microempuxo.</strong> <span data-t="cv.p2">1ª autora. XI ReLaCa Espacio, 2026. Apresentação oral.</span></p>
+  </section>
+  <section><h3 data-t="nav.exp">Experiência</h3>
+    <div class="cv-item"><h4 data-t="lase.cargo">Pesquisadora em engenharia de software aeroespacial</h4><p class="cv-data" data-t="lase.data">Ago/2025 – atual</p>
+      <p data-t="cv.lase"><strong>LaSE, Laboratório de Sistemas Espaciais, UnB.</strong> Automação metrológica de bancada de microempuxo para nanossatélites: FFT, Butterworth de 5ª ordem, Kalman com gêmeo digital, incerteza conforme o GUM, Streamlit e relatório PDF.</p></div>
+    <div class="cv-item"><h4 data-t="ll.cargo">Engenheira de dados</h4><p class="cv-data" data-t="ll.data">Atual</p>
+      <p data-t="cv.ll"><strong>Lab Livre, UnB.</strong> Pipelines do GovHub-br com o Ministério da Igualdade Racial, para transparência governamental: ingestão, transformação e testes com Airflow, dbt e Docker.</p></div>
+    <div class="cv-item"><h4 data-t="edra.cargo">Controle e sistemas embarcados</h4><p class="cv-data" data-t="edra.data">Mai/2025 – out/2026, em pausa</p>
+      <p data-t="cv.edra"><strong>EDRA, robótica aérea, UnB.</strong> Comecei como trainee líder. PID, controle de atitude e posição, Gazebo, ROS 2 + PX4 + Pixhawk.</p></div>
+  </section>
+  <section><h3 data-t="cv.proj">Projetos</h3>
+    <p><strong data-t="k.pt">Software da bancada de microempuxo</strong>, <span data-t="cv.k">em equipe no LaSE.</span> Python, MATLAB, Streamlit. <a href="https://github.com/lase-unb/Integrated-Software-Architecture-for-Micro-Thrust-Balance">github.com/lase-unb/Integrated-Software-Architecture-for-Micro-Thrust-Balance</a></p>
+    <p><strong>GovHub-br</strong>, <span data-t="cv.t">em equipe no Lab Livre.</span> Airflow, dbt, Docker, Python, SQL. <a href="https://github.com/GovHub-br/data-application-mir">github.com/GovHub-br/data-application-mir</a></p>
+    <p><strong data-t="d.pt">Controle e sistemas embarcados</strong>, <span data-t="cv.d">projeto trainee da EDRA.</span> Python, C++, ROS 2, PX4, Gazebo. <a href="https://github.com/luanaa2005/controle_e_sistemas_embarcados">github.com/luanaa2005/controle_e_sistemas_embarcados</a></p>
+  </section>
+  <section><h3 data-t="cv.form">Formação</h3>
+    <p data-t="form.1"><strong>Engenharia de Software</strong>, UnB. Ago/2024 – ago/2029, 5º semestre.</p>
+    <p data-t="form.2"><strong>Tecnóloga em Análise e Desenvolvimento de Sistemas</strong>, UCB. Jan/2026.</p>
+  </section>
+  <section><h3 data-t="cv.ensino">Monitoria e mentoria</h3>
+    <p data-t="cv.mon"><strong>Monitora na UnB:</strong> Fundamentos de Arquitetura de Computadores (ago/2026 – atual); Estruturas de Dados 1 (mar – jul/2026).</p>
+    <p data-t="cv.men"><strong>Mentora na Techschool 2026</strong>, GRACE ICMC-USP (fev – abr/2026).</p>
+  </section>
+  <section><h3>Stack</h3><p>Python, C, C++, SQL · ROS 2, PX4, Gazebo · Airflow, dbt, Docker · Linux, Git, LaTeX, MATLAB</p></section>
+</article>
+
+<div class="simbiose" aria-hidden="true"><svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 0H1200V44C1180 60 1172 128 1158 128S1140 52 1112 46S1070 92 1056 92S1040 40 1000 36S952 146 934 146S914 44 872 38S800 72 784 72S760 30 712 30S656 118 640 118S620 40 580 34S520 64 500 64S470 32 428 32S378 136 360 136S340 46 300 40S240 86 224 86S204 34 160 34S112 110 96 110S74 48 40 48S14 70 0 70Z"/></svg></div>
+<p class="recado" id="recado" role="status" hidden></p>
 </body>
 </html>
